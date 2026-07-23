@@ -1,8 +1,8 @@
-# Caritas Devin Buenos Aires Meetup
+# Caritas CCB Tech Day 2026
 
-Webapp móvil para capturar una selfie, convertirla en una card vertical estilo comic/pixel con paleta Devin y descargarla como PNG. Las cards generadas pueden compartirse opcionalmente a un muro en vivo (`/muro`) que se actualiza en tiempo real durante el evento.
+Webapp móvil para capturar una selfie, convertirla en una card vertical estilo comic/pixel con la paleta de CCB Tech Day y descargarla como PNG. Las cards generadas pueden compartirse opcionalmente a un muro en vivo (`/muro`) que se actualiza en tiempo real durante el evento.
 
-Adaptado para **Devin Buenos Aires Meetup · 18 de Julio**, liberado como open source bajo licencia [MIT](./LICENSE) para que cualquier meetup, hackathon o comunidad pueda forkearlo y adaptarlo.
+Adaptado para **CCB Tech Day 2026 · 23 de Julio**, liberado como open source bajo licencia [MIT](./LICENSE) para que cualquier meetup, hackathon o comunidad pueda forkearlo y adaptarlo.
 
 ## Stack
 
@@ -15,7 +15,7 @@ Adaptado para **Devin Buenos Aires Meetup · 18 de Julio**, liberado como open s
 ## Funcionalidades
 
 - Captura de selfie desde la cámara del dispositivo (móvil o desktop).
-- Renderizado local en `<canvas>` con paleta Devin (estilo 16-bit).
+- Renderizado local en `<canvas>` con la paleta de CCB Tech Day (estilo 16-bit).
 - (Opcional) post-procesado por IA para un retrato pixel art más rico.
 - Descarga del PNG final.
 - (Opcional) compartir al muro público del evento, con feed en tiempo real.
@@ -24,8 +24,8 @@ Adaptado para **Devin Buenos Aires Meetup · 18 de Julio**, liberado como open s
 ## Quickstart
 
 ```bash
-git clone https://github.com/erasmoh/caritas-bsas.git
-cd caritas-bsas
+git clone https://github.com/erasmoh/caritas-ccb.git
+cd caritas-ccb
 npm install
 cp .env.example .env.local
 # rellena las variables que quieras usar (todas son opcionales)
@@ -42,7 +42,7 @@ Todas viven en `.env.local`. Ver [`.env.example`](./.env.example) para la lista 
 
 | Variable | Requerida | Para qué |
 |---|---|---|
-| `NEXT_PUBLIC_EVENT_UNLOCK_AT` | no | ISO-8601 de cuándo se "abre" el evento. Default `2026-07-18T00:00:00-03:00`. |
+| `NEXT_PUBLIC_EVENT_UNLOCK_AT` | no | ISO-8601 de cuándo se "abre" el evento. Default `2026-07-23T00:00:00-05:00`. |
 | `SUPABASE_URL` | solo para `/muro` | URL del proyecto Supabase. |
 | `SUPABASE_PUBLISHABLE_KEY` | solo para `/muro` | Publishable / anon key. |
 | `SUPABASE_SERVICE_ROLE_KEY` | no | Solo si necesitas bypass de RLS desde el server. **No** la prefijes con `NEXT_PUBLIC_`. |
@@ -86,7 +86,7 @@ Detalles en `app/api/generate-card/route.ts`. El cooldown por IP es de 60s, en m
 
 La app está bloqueada con cuenta regresiva hasta `NEXT_PUBLIC_EVENT_UNLOCK_AT`. Para desarrollar antes de la fecha:
 
-- Abre `/?dev=1` → setea cookie `platzi_dev_unlock=1` y desbloquea.
+- Abre `/?dev=1` → setea cookie `ccb_dev_unlock=1` y desbloquea.
 - Abre `/?dev_lock=1` → limpia la cookie.
 
 ## Estructura
@@ -125,4 +125,4 @@ PRs y issues bienvenidos. Lee [CONTRIBUTING.md](./CONTRIBUTING.md) para los line
 
 ## Créditos
 
-Creado originalmente por [@ErasmoHernandez](https://erasmoh.dev) con amor para la comunidad. Adaptado para **Devin Buenos Aires Meetup**. Si forkeas el proyecto para tu propio evento, eres libre de cambiar la atribución del footer en `app/photo-card-studio.tsx` y `app/muro/page.tsx`.
+Creado originalmente por [@ErasmoHernandez](https://erasmoh.dev) con amor para la comunidad. Adaptado para **CCB Tech Day 2026**. Si forkeas el proyecto para tu propio evento, eres libre de cambiar la atribución del footer en `app/photo-card-studio.tsx` y `app/muro/page.tsx`.
