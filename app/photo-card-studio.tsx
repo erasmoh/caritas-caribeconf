@@ -7,23 +7,23 @@ const CARD_WIDTH = 1080;
 const CARD_HEIGHT = 1620;
 const CARD_BORDER = 68;
 const COOLDOWN_MS = 60_000;
-const EVENT_DATE = "23 JULIO";
-const EVENT_LOCATION = "CCB 2026";
-const EVENT_BRAND = "TECH DAY";
-const EVENT_NAME = `${EVENT_BRAND} ${EVENT_LOCATION}`;
-const DEFAULT_EVENT_UNLOCK_AT = "2026-07-23T00:00:00-05:00";
+const EVENT_DATE = "CARIBECONF 2026";
+const EVENT_LOCATION = "14 Y 15 AGOSTO";
+const EVENT_BRAND = "BARRANQUILLA";
+const EVENT_NAME = `CARIBECONF ${EVENT_BRAND}`;
+const DEFAULT_EVENT_UNLOCK_AT = "2026-08-14T00:00:00-05:00";
 const EVENT_UNLOCK_AT = process.env.NEXT_PUBLIC_EVENT_UNLOCK_AT ?? DEFAULT_EVENT_UNLOCK_AT;
-const DEV_UNLOCK_COOKIE = "ccb_dev_unlock";
-const CCB_INK = "#0A0A0A";
-const CCB_CRIMSON = "#FF1A52";
-const CCB_LIGHT = "#FFFFFF";
-const CCB_RED = "#DD0034";
-const CCB_ROSE = "#FF6B8A";
-const BRAND_PRIMARY = CCB_RED;
-const BRAND_SECONDARY = CCB_CRIMSON;
-const BRAND_ACCENT = CCB_LIGHT;
-const BRAND_SUCCESS = CCB_ROSE;
-const INK = CCB_INK;
+const DEV_UNLOCK_COOKIE = "caribeconf_dev_unlock";
+const CARIBE_INK = "#130A26";
+const CARIBE_PURPLE = "#9163BF";
+const CARIBE_CYAN = "#41DEF4";
+const CARIBE_MAGENTA = "#D90081";
+const CARIBE_SUN = "#FBC273";
+const BRAND_PRIMARY = CARIBE_MAGENTA;
+const BRAND_SECONDARY = CARIBE_PURPLE;
+const BRAND_ACCENT = CARIBE_CYAN;
+const BRAND_SUCCESS = CARIBE_SUN;
+const INK = CARIBE_INK;
 const COMIC_WHITE = "#f8f8f2";
 const COMIC_GRAY = "#8f8f86";
 const PIXEL_FONT: Record<string, string[]> = {
@@ -32,6 +32,8 @@ const PIXEL_FONT: Record<string, string[]> = {
   "1": ["00100", "01100", "00100", "00100", "00100", "00100", "11111"],
   "2": ["01110", "10001", "00001", "00010", "00100", "01000", "11111"],
   "3": ["11110", "00001", "00001", "01110", "00001", "00001", "11110"],
+  "4": ["00010", "00110", "01010", "10010", "11111", "00010", "00010"],
+  "5": ["11111", "10000", "11110", "00001", "00001", "10001", "01110"],
   "6": ["00110", "01000", "10000", "11110", "10001", "10001", "01110"],
   "8": ["01110", "10001", "10001", "01110", "10001", "10001", "01110"],
   "9": ["01110", "10001", "10001", "01111", "00001", "00010", "11100"],
@@ -40,6 +42,8 @@ const PIXEL_FONT: Record<string, string[]> = {
   C: ["01111", "10000", "10000", "10000", "10000", "10000", "01111"],
   D: ["11110", "10001", "10001", "10001", "10001", "10001", "11110"],
   E: ["11111", "10000", "10000", "11110", "10000", "10000", "11111"],
+  F: ["11111", "10000", "10000", "11110", "10000", "10000", "10000"],
+  G: ["01111", "10000", "10000", "10011", "10001", "10001", "01110"],
   H: ["10001", "10001", "10001", "11111", "10001", "10001", "10001"],
   I: ["11111", "00100", "00100", "00100", "00100", "00100", "11111"],
   J: ["00111", "00010", "00010", "00010", "00010", "10010", "01100"],
@@ -49,6 +53,7 @@ const PIXEL_FONT: Record<string, string[]> = {
   N: ["10001", "11001", "10101", "10011", "10001", "10001", "10001"],
   O: ["01110", "10001", "10001", "10001", "10001", "10001", "01110"],
   P: ["11110", "10001", "10001", "11110", "10000", "10000", "10000"],
+  Q: ["01110", "10001", "10001", "10001", "10101", "10010", "01101"],
   R: ["11110", "10001", "10001", "11110", "10100", "10010", "10001"],
   S: ["01111", "10000", "10000", "01110", "00001", "00001", "11110"],
   T: ["11111", "00100", "00100", "00100", "00100", "00100", "00100"],
@@ -288,8 +293,8 @@ function drawCardBackground(context: CanvasRenderingContext2D) {
 function drawCardChrome(context: CanvasRenderingContext2D, photoArea: PhotoArea) {
   const overlayHeight = 285;
   const overlayY = photoArea.y + photoArea.height - overlayHeight;
-  const dateWidth = 250;
-  const dateHeight = 70;
+  const dateWidth = 660;
+  const dateHeight = 82;
 
   context.strokeStyle = BRAND_PRIMARY;
   context.lineWidth = 18;
@@ -299,9 +304,9 @@ function drawCardChrome(context: CanvasRenderingContext2D, photoArea: PhotoArea)
   context.strokeRect(photoArea.x + 18, photoArea.y + 18, photoArea.width - 36, photoArea.height - 36);
 
   const gradient = context.createLinearGradient(0, overlayY - 90, 0, photoArea.y + photoArea.height);
-  gradient.addColorStop(0, "rgba(17, 17, 17, 0)");
-  gradient.addColorStop(0.32, "rgba(17, 17, 17, 0.72)");
-  gradient.addColorStop(1, "rgba(17, 17, 17, 0.96)");
+  gradient.addColorStop(0, "rgba(19, 10, 38, 0)");
+  gradient.addColorStop(0.32, "rgba(19, 10, 38, 0.72)");
+  gradient.addColorStop(1, "rgba(19, 10, 38, 0.96)");
   context.fillStyle = gradient;
   context.fillRect(photoArea.x, overlayY - 90, photoArea.width, overlayHeight + 90);
 
@@ -314,7 +319,7 @@ function drawCardChrome(context: CanvasRenderingContext2D, photoArea: PhotoArea)
   context.lineWidth = 7;
   context.strokeRect(CARD_WIDTH / 2 - dateWidth / 2 + 6, overlayY + 64, dateWidth - 12, dateHeight - 12);
 
-  drawPixelText(context, EVENT_DATE, CARD_WIDTH / 2, overlayY + 93, dateWidth - 36, 7, INK);
+  drawPixelText(context, EVENT_DATE, CARD_WIDTH / 2, overlayY + 99, dateWidth - 48, 7, INK);
   drawPixelText(context, EVENT_BRAND, CARD_WIDTH / 2, overlayY + 160, photoArea.width - 92, 8, BRAND_PRIMARY);
   drawPixelText(context, EVENT_LOCATION, CARD_WIDTH / 2, overlayY + 230, photoArea.width - 92, 7, BRAND_ACCENT);
 
@@ -713,7 +718,7 @@ export default function PhotoCardStudio() {
 
     const link = document.createElement("a");
     link.href = capturedImage;
-    link.download = "ccb-tech-day-2026-16bit-card.png";
+    link.download = "caribeconf-2026-16bit-card.png";
     link.click();
   };
 
@@ -771,17 +776,17 @@ export default function PhotoCardStudio() {
 
   if (gateLocked) {
     return (
-      <main className="flex min-h-dvh flex-col bg-[#0A0A0A] text-white">
+      <main className="flex min-h-dvh flex-col bg-[#130A26] text-white">
         <section className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center gap-8 px-5 py-10 text-center">
-          <div className="inline-flex w-fit items-center gap-2 rounded-full border border-[#DD0034]/50 bg-[#DD0034]/10 px-4 py-2 font-mono text-xs font-bold uppercase tracking-[0.24em] text-[#DD0034]">
-            {EVENT_NAME} · {EVENT_DATE}
+          <div className="inline-flex w-fit items-center gap-2 rounded-full border border-[#D90081]/50 bg-[#D90081]/10 px-4 py-2 font-mono text-xs font-bold uppercase tracking-[0.24em] text-[#D90081]">
+            {EVENT_NAME} · {EVENT_LOCATION}
           </div>
           <div className="space-y-4">
-            <h1 className="text-5xl font-black leading-[0.92] tracking-[-0.06em] text-[#FFFFFF] sm:text-7xl">
-              Disponible el 23 de Julio
+            <h1 className="text-5xl font-black leading-[0.92] tracking-[-0.06em] text-[#41DEF4] sm:text-7xl">
+              Disponible el 14 de Agosto
             </h1>
             <p className="mx-auto max-w-xl text-base leading-7 text-zinc-300 sm:text-lg">
-              La cámara y generación de cards se habilitarán automáticamente para CCB Tech Day 2026.
+              La cámara y generación de cards se habilitarán automáticamente para CaribeConf 2026.
             </p>
           </div>
 
@@ -793,7 +798,7 @@ export default function PhotoCardStudio() {
               ["Seg", countdown.seconds],
             ].map(([label, value]) => (
               <div key={label} className="rounded-2xl border border-white/10 bg-white/[0.04] px-3 py-4">
-                <div className="text-3xl font-black text-[#DD0034] sm:text-5xl">{value}</div>
+                <div className="text-3xl font-black text-[#D90081] sm:text-5xl">{value}</div>
                 <div className="mt-2 text-[10px] font-black uppercase tracking-[0.18em] text-zinc-500">{label}</div>
               </div>
             ))}
@@ -805,16 +810,16 @@ export default function PhotoCardStudio() {
             href="https://erasmoh.dev"
             target="_blank"
             rel="noreferrer"
-            className="font-black text-[#DD0034] underline decoration-[#DD0034]/40 underline-offset-4 transition hover:text-[#FF6B8A]"
+            className="font-black text-[#D90081] underline decoration-[#D90081]/40 underline-offset-4 transition hover:text-[#FBC273]"
           >
             @ErasmoHernandez
           </a>
-          , con amor para CCB Tech Day 2026 ·{" "}
+          , con amor para CaribeConf 2026 ·{" "}
           <a
             href="https://erasmoh.dev"
             target="_blank"
             rel="noreferrer"
-            className="font-black text-white underline decoration-white/30 underline-offset-4 transition hover:text-[#FFFFFF]"
+            className="font-black text-white underline decoration-white/30 underline-offset-4 transition hover:text-[#41DEF4]"
           >
             erasmoh.dev
           </a>
@@ -824,18 +829,18 @@ export default function PhotoCardStudio() {
   }
 
   return (
-    <main className="flex min-h-dvh flex-col bg-[#0A0A0A] text-white">
+    <main className="flex min-h-dvh flex-col bg-[#130A26] text-white">
       <section className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-8 px-5 py-6 sm:px-8 lg:grid lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:py-10">
         <div className="flex flex-col gap-5">
-          <div className="inline-flex w-fit items-center gap-2 rounded-full border border-[#DD0034]/50 bg-[#DD0034]/10 px-4 py-2 text-sm font-bold uppercase tracking-[0.24em] text-[#DD0034]">
-            {EVENT_NAME} · {EVENT_DATE}
+          <div className="inline-flex w-fit items-center gap-2 rounded-full border border-[#D90081]/50 bg-[#D90081]/10 px-4 py-2 text-sm font-bold uppercase tracking-[0.24em] text-[#D90081]">
+            {EVENT_NAME} · {EVENT_LOCATION}
           </div>
           <div className="space-y-4">
-            <h1 className="max-w-xl text-5xl font-black leading-[0.92] tracking-[-0.06em] text-[#FFFFFF] sm:text-7xl">
-              CCB Tech Day 2026
+            <h1 className="max-w-xl text-5xl font-black leading-[0.92] tracking-[-0.06em] text-[#41DEF4] sm:text-7xl">
+              CaribeConf 2026
             </h1>
             <p className="max-w-lg text-base leading-7 text-zinc-300 sm:text-lg">
-              Usa la cámara frontal, captura tu foto y genera automáticamente un retrato 16-bit pixel con IA para tu card de CCB Tech Day 2026.
+              Usa la cámara frontal, captura tu foto y genera automáticamente un retrato 16-bit pixel con IA para tu card de CaribeConf 2026.
             </p>
           </div>
 
@@ -845,7 +850,7 @@ export default function PhotoCardStudio() {
                 ? "border-red-400/40 bg-red-500/10 text-red-100"
                 : status.tone === "success"
                   ? "border-emerald-400/40 bg-emerald-500/10 text-emerald-100"
-                  : "border-[#DD0034]/30 bg-[#DD0034]/10 text-blue-100"
+                  : "border-[#D90081]/30 bg-[#D90081]/10 text-blue-100"
             }`}
           >
             {status.text}
@@ -856,7 +861,7 @@ export default function PhotoCardStudio() {
               <button
                 type="button"
                 onClick={startCamera}
-                className="rounded-xl bg-[#DD0034] px-4 py-3 text-sm font-black uppercase tracking-[0.14em] text-[#0A0A0A] transition hover:scale-[1.01] hover:bg-[#FF6B8A]"
+                className="rounded-xl bg-[#D90081] px-4 py-3 text-sm font-black uppercase tracking-[0.14em] text-[#130A26] transition hover:scale-[1.01] hover:bg-[#FBC273]"
               >
                 {cameraReady ? "Reactivar cámara" : "Activar cámara"}
               </button>
@@ -864,7 +869,7 @@ export default function PhotoCardStudio() {
                 type="button"
                 onClick={captureCard}
                 disabled={!cameraReady || !canGenerate}
-                className="rounded-xl border-2 border-[#FF1A52] px-4 py-3 text-sm font-black uppercase tracking-[0.14em] text-[#FF1A52] transition hover:scale-[1.01] hover:bg-[#FF1A52] hover:text-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100 disabled:hover:bg-transparent disabled:hover:text-[#FF1A52]"
+                className="rounded-xl border-2 border-[#9163BF] px-4 py-3 text-sm font-black uppercase tracking-[0.14em] text-[#9163BF] transition hover:scale-[1.01] hover:bg-[#9163BF] hover:text-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100 disabled:hover:bg-transparent disabled:hover:text-[#9163BF]"
               >
                 {isGenerating
                   ? "Generando..."
@@ -880,7 +885,7 @@ export default function PhotoCardStudio() {
                 type="button"
                 onClick={downloadCard}
                 disabled={!capturedImage}
-                className="rounded-lg border border-[#FF6B8A] px-3 py-2.5 text-xs font-black uppercase tracking-[0.12em] text-[#FF6B8A] transition hover:bg-[#FF6B8A] hover:text-[#0A0A0A] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-[#FF6B8A]"
+                className="rounded-lg border border-[#FBC273] px-3 py-2.5 text-xs font-black uppercase tracking-[0.12em] text-[#FBC273] transition hover:bg-[#FBC273] hover:text-[#130A26] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-[#FBC273]"
               >
                 Descargar
               </button>
@@ -903,10 +908,10 @@ export default function PhotoCardStudio() {
 
         <div className="mx-auto w-full max-w-[430px] lg:max-w-[460px]">
           <div className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-3 shadow-2xl">
-            <div className="relative aspect-[2/3] overflow-hidden rounded-[1.55rem] border-[10px] border-[#DD0034] bg-[#0A0A0A] font-mono">
+            <div className="relative aspect-[2/3] overflow-hidden rounded-[1.55rem] border-[10px] border-[#D90081] bg-[#130A26] font-mono">
               <video
                 ref={videoRef}
-                className="absolute inset-0 h-full w-full scale-x-[-1] bg-[#0A0A0A] object-contain"
+                className="absolute inset-0 h-full w-full scale-x-[-1] bg-[#130A26] object-contain"
                 muted
                 playsInline
                 autoPlay
@@ -915,33 +920,33 @@ export default function PhotoCardStudio() {
               {capturedImage ? (
                 <Image
                   src={capturedImage}
-                  alt="Card final 16-bit de CCB Tech Day 2026"
+                  alt="Card final 16-bit de CaribeConf 2026"
                   fill
                   unoptimized
                   className="object-cover"
                 />
               ) : (
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/80 to-transparent px-4 pb-5 pt-20 text-center">
-                  <span className="mb-2 inline-flex bg-[#FFFFFF] px-3 py-1 text-xs font-black tracking-[0.18em] text-[#0A0A0A]">
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#130A26] via-[#130A26]/80 to-transparent px-4 pb-5 pt-20 text-center">
+                  <span className="mb-2 inline-flex bg-[#41DEF4] px-3 py-1 text-xs font-black tracking-[0.18em] text-[#130A26]">
                     {EVENT_DATE}
                   </span>
-                  <p className="text-xl font-black tracking-[0.02em] text-[#DD0034]">
+                  <p className="text-xl font-black tracking-[0.02em] text-[#D90081]">
                     {EVENT_BRAND}
                   </p>
-                  <p className="text-sm font-black tracking-[0.18em] text-[#FF6B8A]">
+                  <p className="text-sm font-black tracking-[0.18em] text-[#FBC273]">
                     {EVENT_LOCATION}
                   </p>
                 </div>
               )}
               {isGenerating && (
-                <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-[#0A0A0A]/72 px-8 text-center backdrop-blur-[2px]">
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-[#130A26]/72 px-8 text-center backdrop-blur-[2px]">
                   <div className="flex items-center gap-3">
                     {Array.from({ length: 4 }).map((_, index) => (
                       <span
                         key={index}
                         className={`h-3.5 w-3.5 rounded-full transition-colors duration-200 ${
                           loaderStep === index
-                            ? "bg-[#DD0034]"
+                            ? "bg-[#D90081]"
                             : (loaderStep + index) % 2 === 0
                               ? "bg-white"
                               : "bg-zinc-600"
@@ -949,7 +954,7 @@ export default function PhotoCardStudio() {
                       />
                     ))}
                   </div>
-                  <p className="text-xs font-black uppercase tracking-[0.22em] text-[#DD0034]">
+                  <p className="text-xs font-black uppercase tracking-[0.22em] text-[#D90081]">
                     Generando retrato 16-bit
                   </p>
                 </div>
@@ -968,33 +973,33 @@ export default function PhotoCardStudio() {
           href="https://erasmoh.dev"
           target="_blank"
           rel="noreferrer"
-          className="font-black text-[#DD0034] underline decoration-[#DD0034]/40 underline-offset-4 transition hover:text-[#FF6B8A]"
+          className="font-black text-[#D90081] underline decoration-[#D90081]/40 underline-offset-4 transition hover:text-[#FBC273]"
         >
           @ErasmoHernandez
         </a>
-        , con amor para CCB Tech Day 2026 ·{" "}
+        , con amor para CaribeConf 2026 ·{" "}
         <a
           href="https://erasmoh.dev"
           target="_blank"
           rel="noreferrer"
-          className="font-black text-white underline decoration-white/30 underline-offset-4 transition hover:text-[#FFFFFF]"
+          className="font-black text-white underline decoration-white/30 underline-offset-4 transition hover:text-[#41DEF4]"
         >
           erasmoh.dev
         </a>
       </footer>
       {isShareDialogOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0A0A0A]/75 px-5 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#130A26]/75 px-5 backdrop-blur-sm">
           <div
             role="dialog"
             aria-modal="true"
             aria-labelledby="share-wall-title"
-            className="w-full max-w-md rounded-[2rem] border border-[#DD0034]/50 bg-[#1A0A10] p-6 text-white shadow-2xl"
+            className="w-full max-w-md rounded-[2rem] border border-[#D90081]/50 bg-[#1F183C] p-6 text-white shadow-2xl"
           >
             <div className="space-y-4">
-              <div className="inline-flex rounded-full bg-[#FFFFFF] px-3 py-1 font-mono text-[10px] font-black uppercase tracking-[0.18em] text-[#0A0A0A]">
+              <div className="inline-flex rounded-full bg-[#41DEF4] px-3 py-1 font-mono text-[10px] font-black uppercase tracking-[0.18em] text-[#130A26]">
                 Confirmación
               </div>
-              <h2 id="share-wall-title" className="text-2xl font-black leading-tight text-[#DD0034]">
+              <h2 id="share-wall-title" className="text-2xl font-black leading-tight text-[#D90081]">
                 Enviar al muro
               </h2>
               <p className="text-sm leading-6 text-zinc-200">
@@ -1015,7 +1020,7 @@ export default function PhotoCardStudio() {
                 type="button"
                 onClick={shareToWall}
                 disabled={isSharing}
-                className="rounded-xl bg-[#DD0034] px-4 py-3 text-xs font-black uppercase tracking-[0.14em] text-[#0A0A0A] transition hover:bg-[#FF6B8A] disabled:cursor-not-allowed disabled:opacity-60"
+                className="rounded-xl bg-[#D90081] px-4 py-3 text-xs font-black uppercase tracking-[0.14em] text-[#130A26] transition hover:bg-[#FBC273] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {isSharing ? "Enviando..." : "Sí, enviar"}
               </button>
